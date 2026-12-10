@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Faculty | Attend Guidan</title>
+  <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Attend <span>Guidan</span></a>
+
+      <p class="nav-heading">ADMIN MENU</p>
+      <nav class="nav-menu" aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="add_faculty.html">Add Faculty</a>
+        <a class="nav-link" href="remove_faculty.html">Remove Faculty</a>
+        <a class="nav-link" href="add_student.html">Add Student</a>
+        <a class="nav-link" href="remove_student.html">Remove Student</a>
+        <a class="nav-link" href="create_class.html">Create Class</a>
+        <a class="nav-link" href="create_batches.html">Create Batches</a>
+        <a class="nav-link" href="create_timetable.html">Create Timetable</a>
+      </nav>
+
+      <a class="nav-link sign-out" href="#">Sign out</a>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1>Add Faculty</h1>
+          <p class="page-description">Create a faculty account</p>
+        </div>
+        <div class="user-badge">
+          <span class="user-avatar">A</span>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Faculty Details</h2>
+            <p>Fill in the faculty member’s information.</p>
+          </div>
+          <span class="required-note"><b>*</b> Required fields</span>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}" role="status">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form class="form-grid" method="post" action="">
+          <label class="form-field" for="faculty_id">
+            Faculty ID <b>*</b>
+            <input
+              id="faculty_id"
+              name="faculty_id"
+              type="text"
+              placeholder="e.g. FAC-1024"
+              required
+            >
+          </label>
+
+          <label class="form-field" for="full_name">
+            Full Name <b>*</b>
+            <input
+              id="full_name"
+              name="full_name"
+              type="text"
+              placeholder="Enter faculty name"
+              autocomplete="name"
+              required
+            >
+          </label>
+
+          <label class="form-field" for="email">
+            Email Address <b>*</b>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="faculty@college.edu"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label class="form-field" for="department">
+            Department <b>*</b>
+            <select id="department" name="department" required>
+              <option value="" selected disabled>Select department</option>
+              <option value="Computer Engineering">Computer Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label class="form-field" for="subject">
+            Subject
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              placeholder="e.g. Mathematics"
+            >
+          </label>
+
+          <label class="form-field" for="phone">
+            Phone Number
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="Enter phone number"
+              autocomplete="tel"
+            >
+          </label>
+
+          <label class="form-field" for="password">
+            Temporary Password <b>*</b>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </label>
+
+          <div class="form-actions">
+            <a class="button button-secondary" href="dashboard.html">Cancel</a>
+            <button class="button button-primary" type="submit">Add Faculty</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

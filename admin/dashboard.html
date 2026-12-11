@@ -1,119 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <title>Dashboard | College Attendance Management System</title>
-  <link rel="stylesheet" href="dashboard.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Attend Guidan</title>
+  <link rel="stylesheet" href="css/admin_style.css">
 </head>
 <body>
-  <div class="app-layout">
+  <div class="admin-layout">
     <aside class="sidebar">
-      <div class="brand">
-        College Attendance
-        <small>Management System</small>
-      </div>
-      <nav class="nav-links">
-        <a class="active" href="dashboard.html">Dashboard</a>
-        <a>Students</a>
-        <a href="attendance.html">Attendance</a>
-        <a>Reports</a>
-        <a>Settings</a>
+      <a class="brand" href="dashboard.html">Attend <span>Guidan</span></a>
+
+      <p class="nav-heading">ADMIN MENU</p>
+      <nav class="nav-menu" aria-label="Admin navigation">
+        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="add_faculty.html">Add Faculty</a>
+        <a class="nav-link" href="remove_faculty.html">Remove Faculty</a>
+        <a class="nav-link" href="add_student.html">Add Student</a>
+        <a class="nav-link" href="remove_student.html">Remove Student</a>
+        <a class="nav-link" href="create_class.html">Create Class</a>
+        <a class="nav-link" href="create_batches.html">Create Batches</a>
+        <a class="nav-link" href="create_timetable.html">Create Timetable</a>
       </nav>
-   
-   
-   
-      <a class="logout-link" href="../Login_Page.html">Logout</a>
+
+      <a class="nav-link sign-out" href="#">Sign out</a>
     </aside>
+
     <main class="main-content">
-      <header class="header">
+      <header class="topbar">
         <div>
+          <p class="eyebrow">ADMINISTRATION</p>
           <h1>Dashboard</h1>
-          <p class="welcome">
-            Welcome back, Mr. Patil. Here is today's attendance summary.
-          </p>
+          <p class="page-description">Attendance system overview</p>
         </div>
-        <div class="profile">Mr. Rahul Patil Sir</div>
+        <div class="user-badge">
+          <span class="user-avatar">A</span>
+          <span>Admin</span>
+        </div>
       </header>
-      <section class="card-grid">
-        <div class="card">
-          <div class="card-title">Total Students</div>
-          <div class="card-number">120</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Present Today</div>
-          <div class="card-number">102</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Absent Today</div>
-          <div class="card-number">18</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Average Attendance</div>
-          <div class="card-number">85%</div>
-        </div>
+
+      <section class="stats-grid" aria-label="System totals">
+        <article class="stat-card">
+          <p>Total Students</p>
+          <strong>{{ total_students | default(0) }}</strong>
+        </article>
+        <article class="stat-card">
+          <p>Total Faculty</p>
+          <strong>{{ total_faculty | default(0) }}</strong>
+        </article>
+        <article class="stat-card">
+          <p>Total Classes</p>
+          <strong>{{ total_classes | default(0) }}</strong>
+        </article>
+        <article class="stat-card">
+          <p>Total Batches</p>
+          <strong>{{ total_batches | default(0) }}</strong>
+        </article>
       </section>
-      <section class="section">
-        <h2>Attendance Overview</h2>
-        <div class="overview-row">
-          <span>Present</span>
-          <div class="bar-background">
-            <div class="bar" style="width: 85%;"></div>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Recent Attendance</h2>
+            <p>Latest submitted attendance records</p>
           </div>
-          <strong>102</strong>
+          <a class="button button-secondary" href="../faculty/report.html">
+            View Report
+          </a>
         </div>
-        <div class="overview-row">
-          <span>Absent</span>
-          <div class="bar-background">
-            <div class="bar absent" style="width: 15%;"></div>
-          </div>
-          <strong>18</strong>
-        </div>
-        <div class="overview-row">
-          <span>Late</span>
-          <div class="bar-background">
-            <div class="bar late" style="width: 5%;"></div>
-          </div>
-          <strong>6</strong>
-        </div>
-      </section>
-      <section class="section">
-        <h2>Recent Attendance</h2>
-        <div class="table-wrapper">
-          <table>
+
+        <div class="table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
-                <th>Student Name</th>
-                <th>Class</th>
                 <th>Date</th>
-                <th>Status</th>
+                <th>Class</th>
+                <th>Batch</th>
+                <th>Faculty</th>
+                <th>Present</th>
+                <th>Absent</th>
               </tr>
             </thead>
             <tbody>
+              {% for record in recent_attendance | default([]) %}
               <tr>
-                <td>Rehan Mujawar</td>
-                <td>SY CSE Div B</td>
-                <td>02 Sep 2026</td>
-                <td><span class="status present">Present</span></td>
+                <td>{{ record.date }}</td>
+                <td>{{ record.class_name }}</td>
+                <td>{{ record.batch_name }}</td>
+                <td>{{ record.faculty_name }}</td>
+                <td>{{ record.present_count }}</td>
+                <td>{{ record.absent_count }}</td>
               </tr>
+              {% else %}
               <tr>
-                <td>Parth Gavali</td>
-                <td>SY CSE Div A</td>
-                <td>02 Sep 2026</td>
-                <td><span class="status present">Present</span></td>
+                <td class="empty-state" colspan="6">
+                  Abhi koi attendance record nahi hai.
+                </td>
               </tr>
-              <tr>
-                <td>Rahul Kumar</td>
-                <td>SY CSE Div B</td>
-                <td>02 Sep 2026</td>
-                <td><span class="status absent-label">Absent</span></td>
-              </tr>
-              <tr>
-                <td>Soham Patil</td>
-                <td>SY CSE Div A</td>
-                <td>02 Sep 2026</td>
-                <td><span class="status late-label">Late</span></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+          <a class="action-card" href="add_faculty.html">
+            <strong>Add Faculty</strong>
+            <span>Create a faculty account</span>
+          </a>
+          <a class="action-card" href="add_student.html">
+            <strong>Add Student</strong>
+            <span>Register a new student</span>
+          </a>
+          <a class="action-card" href="create_timetable.html">
+            <strong>Create Timetable</strong>
+            <span>Schedule a class</span>
+          </a>
         </div>
       </section>
     </main>

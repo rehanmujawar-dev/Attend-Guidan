@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Timetable | Attend Guidan</title>
+  <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Attend <span>Guidan</span></a>
+      <p class="nav-heading">ADMIN MENU</p>
+      <nav class="nav-menu" aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="add_faculty.html">Add Faculty</a>
+        <a class="nav-link" href="remove_faculty.html">Remove Faculty</a>
+        <a class="nav-link" href="add_student.html">Add Student</a>
+        <a class="nav-link" href="remove_student.html">Remove Student</a>
+        <a class="nav-link" href="create_class.html">Create Class</a>
+        <a class="nav-link" href="create_batches.html">Create Batches</a>
+        <a class="nav-link active" href="create_timetable.html">Create Timetable</a>
+      </nav>
+      <a class="nav-link sign-out" href="#">Sign out</a>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar no-print">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1>Create Timetable</h1>
+          <p class="page-description">Enter lecture details in the weekly grid.</p>
+        </div>
+        <div class="user-badge">
+          <span class="user-avatar">A</span>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <form method="post" action="" id="timetableForm">
+        <section class="content-card timetable-card">
+          <div class="college-heading">
+            <img
+              class="college-logo"
+              src="{{ url_for('static', filename='images/logo.png') }}"
+              alt="College logo"
+            >
+            <div class="college-title">
+              <label class="form-field" for="college_name">
+                College Name
+                <input id="college_name" name="college_name" type="text"
+                       placeholder="Enter college name">
+              </label>
+              <h2>WEEKLY TIMETABLE</h2>
+            </div>
+          </div>
+
+          <div class="timetable-details">
+            <label class="form-field" for="department">
+              Department
+              <input id="department" name="department" type="text"
+                     placeholder="Enter department">
+            </label>
+
+            <label class="form-field" for="class_name">
+              Class
+              <input id="class_name" name="class_name" type="text"
+                     placeholder="Enter class">
+            </label>
+
+            <label class="form-field" for="room_number">
+              Room No.
+              <input id="room_number" name="room_number" type="text"
+                     placeholder="Enter room number">
+            </label>
+          </div>
+
+          <div class="timetable-scroll">
+            <table class="timetable-table">
+              <thead>
+                <tr>
+                  <th class="time-heading">Day / Time</th>
+                  <th>Monday</th>
+                  <th>Tuesday</th>
+                  <th>Wednesday</th>
+                  <th>Thursday</th>
+                  <th>Friday</th>
+                  <th>Saturday</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="time-heading">09:30 – 10:30</th>
+                  <td><input name="monday_1" aria-label="Monday 9:00 lecture"></td>
+                  <td><input name="tuesday_1" aria-label="Tuesday 9:00 lecture"></td>
+                  <td><input name="wednesday_1" aria-label="Wednesday 9:00 lecture"></td>
+                  <td><input name="thursday_1" aria-label="Thursday 9:00 lecture"></td>
+                  <td><input name="friday_1" aria-label="Friday 9:00 lecture"></td>
+                  <td><input name="saturday_1" aria-label="Saturday 9:00 lecture"></td>
+                </tr>
+                <tr>
+                  <th class="time-heading">10:30 – 11:30</th>
+                  <td><input name="monday_2" aria-label="Monday 9:50 lecture"></td>
+                  <td><input name="tuesday_2" aria-label="Tuesday 9:50 lecture"></td>
+                  <td><input name="wednesday_2" aria-label="Wednesday 9:50 lecture"></td>
+                  <td><input name="thursday_2" aria-label="Thursday 9:50 lecture"></td>
+                  <td><input name="friday_2" aria-label="Friday 9:50 lecture"></td>
+                  <td><input name="saturday_2" aria-label="Saturday 9:50 lecture"></td>
+                </tr>
+                <tr class="break-row lunch-row">
+                  <th class="time-heading">11:30 – 12:10</th>
+                  <td colspan="6">LUNCH BREAK</td>
+                </tr>
+                <tr>
+                  <th class="time-heading">12:10 – 01:10</th>
+                  <td><input name="monday_3" aria-label="Monday 10:55 lecture"></td>
+                  <td><input name="tuesday_3" aria-label="Tuesday 10:55 lecture"></td>
+                  <td><input name="wednesday_3" aria-label="Wednesday 10:55 lecture"></td>
+                  <td><input name="thursday_3" aria-label="Thursday 10:55 lecture"></td>
+                  <td><input name="friday_3" aria-label="Friday 10:55 lecture"></td>
+                  <td><input name="saturday_3" aria-label="Saturday 10:55 lecture"></td>
+                </tr>
+                <tr>
+                  <th class="time-heading">01:10 – 02:10</th>
+                  <td><input name="monday_4" aria-label="Monday 11:45 lecture"></td>
+                  <td><input name="tuesday_4" aria-label="Tuesday 11:45 lecture"></td>
+                  <td><input name="wednesday_4" aria-label="Wednesday 11:45 lecture"></td>
+                  <td><input name="thursday_4" aria-label="Thursday 11:45 lecture"></td>
+                  <td><input name="friday_4" aria-label="Friday 11:45 lecture"></td>
+                  <td><input name="saturday_4" aria-label="Saturday 11:45 lecture"></td>
+                </tr>
+                <tr class="break-row">
+                  <th class="time-heading">02:10 – 02:20</th>
+                  <td colspan="6">SMALL BREAK</td>
+                </tr>
+                <tr>
+                  <th class="time-heading">02:20 – 03:20</th>
+                  <td><input name="monday_5" aria-label="Monday 1:20 lecture"></td>
+                  <td><input name="tuesday_5" aria-label="Tuesday 1:20 lecture"></td>
+                  <td><input name="wednesday_5" aria-label="Wednesday 1:20 lecture"></td>
+                  <td><input name="thursday_5" aria-label="Thursday 1:20 lecture"></td>
+                  <td><input name="friday_5" aria-label="Friday 1:20 lecture"></td>
+                  <td><input name="saturday_5" aria-label="Saturday 1:20 lecture"></td>
+                </tr>
+                <tr>
+                  <th class="time-heading">03:20 – 04:20</th>
+                  <td><input name="monday_6" aria-label="Monday 2:10 lecture"></td>
+                  <td><input name="tuesday_6" aria-label="Tuesday 2:10 lecture"></td>
+                  <td><input name="wednesday_6" aria-label="Wednesday 2:10 lecture"></td>
+                  <td><input name="thursday_6" aria-label="Thursday 2:10 lecture"></td>
+                  <td><input name="friday_6" aria-label="Friday 2:10 lecture"></td>
+                  <td><input name="saturday_6" aria-label="Saturday 2:10 lecture"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="timetable-actions no-print">
+            <button class="button button-secondary" type="button"
+                    onclick="window.print()">Print</button>
+            <button class="button button-primary" type="submit">Save Timetable</button>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove Faculty | Attend Guidan</title>
+  <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Attend <span>Guidan</span></a>
+      <p class="nav-heading">ADMIN MENU</p>
+      <nav class="nav-menu" aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="add_faculty.html">Add Faculty</a>
+        <a class="nav-link active" href="remove_faculty.html">Remove Faculty</a>
+        <a class="nav-link" href="add_student.html">Add Student</a>
+        <a class="nav-link" href="remove_student.html">Remove Student</a>
+        <a class="nav-link" href="create_class.html">Create Class</a>
+        <a class="nav-link" href="create_batches.html">Create Batches</a>
+        <a class="nav-link" href="create_timetable.html">Create Timetable</a>
+      </nav>
+      <a class="nav-link sign-out" href="#">Sign out</a>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1>Remove Faculty</h1>
+          <p class="page-description">Find a faculty member using their ID.</p>
+        </div>
+        <div class="user-badge">
+          <span class="user-avatar">A</span><span>Admin</span>
+        </div>
+      </header>
+
+      <section class="content-card">
+        <div class="section-heading">
+          <div>
+            <h2>Remove Faculty by ID</h2>
+            <p>Enter the exact faculty ID to find the record.</p>
+          </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}" role="status">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form class="form-grid" method="post" action="">
+          <label class="form-field" for="faculty_id">
+            Faculty ID <b>*</b>
+            <input
+              id="faculty_id"
+              name="faculty_id"
+              type="text"
+              placeholder="e.g. FAC-1024"
+              required
+            >
+          </label>
+
+          <div class="form-actions">
+            <a class="button button-secondary" href="dashboard.html">Cancel</a>
+            <button class="button button-danger" type="submit">
+              Remove Faculty
+            </button>
+          </div>
+        </form>
+      </section>
+
+      {% if faculty %}
+      <section class="content-card result-card">
+        <div class="section-heading">
+          <div>
+            <h2>Faculty Found</h2>
+            <p>Check the details before removing this record.</p>
+          </div>
+        </div>
+
+        <div class="record-details">
+          <p><strong>Faculty ID:</strong> {{ faculty.faculty_id }}</p>
+          <p><strong>Name:</strong> {{ faculty.name }}</p>
+          <p><strong>Email:</strong> {{ faculty.email }}</p>
+          <p><strong>Department:</strong> {{ faculty.department }}</p>
+        </div>
+
+        <form method="post" action="">
+          <input type="hidden" name="faculty_id" value="{{ faculty.faculty_id }}">
+          <input type="hidden" name="confirm_remove" value="yes">
+          <button class="button button-danger" type="submit">
+            Confirm Remove
+          </button>
+        </form>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

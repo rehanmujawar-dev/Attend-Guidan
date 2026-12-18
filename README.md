@@ -19,7 +19,6 @@ Attend-Guidan/
 │
 ├── backend/
 │   ├── __init__.py
-│   │
 │   ├── auth.py
 │   ├── admin.py
 │   ├── faculty.py
@@ -27,42 +26,41 @@ Attend-Guidan/
 │   ├── attendance.py
 │   └── reports.py
 │
-├── admin/
-│   ├── dashboard.html
-│   ├── add_faculty.html
-│   ├── remove_faculty.html
-│   ├── add_student.html
-│   ├── remove_student.html
-│   ├── create_class.html
-│   ├── create_batches.html
-│   ├── create_timetable.html
-│   │
-│   └── css/
-│       └── admin_style.css
-│
-├── faculty/
-│   ├── dashboard.html
-│   ├── mark_attendance.html
-│   ├── report.html
-│   │
-│   └── css/
-│       └── faculty_style.css
-│
-├── student/
-│   ├── dashboard.html
-│   ├── attendance_percentage.html
-│   │
-│   └── css/
-│       └── student_style.css
-│
 ├── templates/
+│   │
 │   ├── login.html
 │   ├── base.html
-│   └── error.html
+│   ├── error.html
+│   │
+│   ├── admin/
+│   │   ├── base.html
+│   │   ├── dashboard.html
+│   │   ├── add_faculty.html
+│   │   ├── remove_faculty.html
+│   │   ├── add_student.html
+│   │   ├── remove_student.html
+│   │   ├── create_class.html
+│   │   ├── create_batches.html
+│   │   └── create_timetable.html
+│   │
+│   ├── faculty/
+│   │   ├── base.html
+│   │   ├── dashboard.html
+│   │   ├── mark_attendance.html
+│   │   └── report.html
+│   │
+│   └── student/
+│       ├── base.html
+│       ├── dashboard.html
+│       └── attendance_percentage.html
 │
 ├── static/
+│   │
 │   ├── css/
-│   │   └── login_style.css
+│   │   ├── login_style.css
+│   │   ├── admin_style.css
+│   │   ├── faculty_style.css
+│   │   └── student_style.css
 │   │
 │   ├── js/
 │   │   ├── admin.js
@@ -73,6 +71,7 @@ Attend-Guidan/
 │       └── logo.png
 │
 └── utils/
+    ├── __init__.py
     ├── decorators.py
     └── helpers.py
 ```

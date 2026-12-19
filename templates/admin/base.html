@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin{% endblock %} | Attend Guidan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_style.css') }}">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="brand">Attend <span>Guidan</span></div>
+    <p class="nav-heading">ADMIN MENU</p>
+    <nav class="nav-menu" aria-label="Admin navigation">
+      {% for endpoint, label in [
+        ('admin_dashboard', 'Dashboard'),
+        ('add_faculty', 'Add Faculty'),
+        ('remove_faculty', 'Remove Faculty'),
+        ('add_student', 'Add Student'),
+        ('remove_student', 'Remove Student'),
+        ('create_class', 'Create Class'),
+        ('create_batches', 'Create Batches'),
+        ('create_timetable', 'Create Timetable')
+      ] %}
+        <a class="nav-link{% if request.endpoint == endpoint %} active{% endif %}" href="{{ url_for(endpoint) }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <a class="nav-link sign-out" href="{{ url_for('logout') }}">Sign out</a>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>{% block heading %}Dashboard{% endblock %}</h1>
+        <p class="muted">{% block description %}{% endblock %}</p>
+      </div>
+      <span class="user-badge">A · Admin</span>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

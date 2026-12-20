@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block title %}Add Faculty{% endblock %}
+{% block heading %}Add Faculty{% endblock %}
+{% block description %}Create a faculty account{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Faculty Details</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="faculty_id">Faculty ID *
+      <input id="faculty_id" name="faculty_id" type="text" required >
+    </label>
+    <label class="form-field" for="full_name">Full Name *
+      <input id="full_name" name="full_name" type="text" required >
+    </label>
+    <label class="form-field" for="email">Email *
+      <input id="email" name="email" type="email" required >
+    </label>
+    <label class="form-field" for="department">Department *
+      <input id="department" name="department" type="text" required >
+    </label>
+    <label class="form-field" for="subject">Subject *
+      <input id="subject" name="subject" type="text" required >
+    </label>
+    <label class="form-field" for="phone">Phone
+      <input id="phone" name="phone" type="tel" >
+    </label>
+    <label class="form-field" for="password">Temporary Password *
+      <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+    </label>
+      <div class="form-actions">
+        <a class="button button-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        <button class="button button-primary" type="submit">Add Faculty</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

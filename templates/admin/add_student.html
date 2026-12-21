@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Add Student{% endblock %}
+{% block heading %}Add Student{% endblock %}
+{% block description %}Register a student{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Student Details</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="student_id">Student ID *
+      <input id="student_id" name="student_id" type="text" required >
+    </label>
+    <label class="form-field" for="full_name">Full Name *
+      <input id="full_name" name="full_name" type="text" required >
+    </label>
+    <label class="form-field" for="email">Email *
+      <input id="email" name="email" type="email" required >
+    </label>
+    <label class="form-field" for="phone">Phone
+      <input id="phone" name="phone" type="tel" >
+    </label>
+    <label class="form-field" for="class_id">Class *
+      <select id="class_id" name="class_id" required>
+        <option value="">Select Class</option>
+        {% for item in classes | default([]) %}
+        <option value="{{ item.id }}">{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="form-field" for="batch_id">Batch
+      <select id="batch_id" name="batch_id" >
+        <option value="">Select Batch</option>
+        {% for item in batches | default([]) %}
+        <option value="{{ item.id }}">{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="form-field" for="password">Temporary Password *
+      <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+    </label>
+      <div class="form-actions">
+        <a class="button button-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        <button class="button button-primary" type="submit">Add Student</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

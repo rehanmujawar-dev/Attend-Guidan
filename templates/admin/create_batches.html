@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}Create Batches{% endblock %}
+{% block heading %}Create Batches{% endblock %}
+{% block description %}Create a batch for a class{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Batch Details</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="class_id">Class *
+      <select id="class_id" name="class_id" required>
+        <option value="">Select Class</option>
+        {% for item in classes | default([]) %}
+        <option value="{{ item.id }}">{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="form-field" for="batch_name">Batch Name *
+      <input id="batch_name" name="batch_name" type="text" required >
+    </label>
+    <label class="form-field" for="batch_code">Batch Code *
+      <input id="batch_code" name="batch_code" type="text" required >
+    </label>
+    <label class="form-field" for="capacity">Capacity
+      <input id="capacity" name="capacity" type="number" min="1">
+    </label>
+      <div class="form-actions">
+        <a class="button button-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        <button class="button button-primary" type="submit">Create Batch</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

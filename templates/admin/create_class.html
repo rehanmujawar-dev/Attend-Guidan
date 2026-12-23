@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}Create Class{% endblock %}
+{% block heading %}Create Class{% endblock %}
+{% block description %}Add a class{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Class Details</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="class_name">Class Name *
+      <input id="class_name" name="class_name" type="text" required >
+    </label>
+    <label class="form-field" for="class_code">Class Code *
+      <input id="class_code" name="class_code" type="text" required >
+    </label>
+    <label class="form-field" for="year">Academic Year *
+      <input id="year" name="year" type="text" required >
+    </label>
+    <label class="form-field" for="department">Department *
+      <input id="department" name="department" type="text" required >
+    </label>
+      <div class="form-actions">
+        <a class="button button-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        <button class="button button-primary" type="submit">Create Class</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

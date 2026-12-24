@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block description %}Attendance system overview{% endblock %}
+{% block content %}
+  <section class="stats-grid">
+    <article class="stat-card"><p>Total Students</p><strong>{{ total_students | default(0) }}</strong></article>
+    <article class="stat-card"><p>Total Faculty</p><strong>{{ total_faculty | default(0) }}</strong></article>
+    <article class="stat-card"><p>Total Classes</p><strong>{{ total_classes | default(0) }}</strong></article>
+    <article class="stat-card"><p>Total Batches</p><strong>{{ total_batches | default(0) }}</strong></article>
+  </section>
+  <section class="content-card">
+    <h2>Recent Attendance</h2>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Date</th><th>Class</th><th>Batch</th><th>Faculty</th><th>Present</th><th>Absent</th></tr></thead>
+        <tbody>
+          {% for record in recent_attendance | default([]) %}
+          <tr>
+            <td>{{ record.date }}</td><td>{{ record.class_name }}</td>
+            <td>{{ record.batch_name }}</td><td>{{ record.faculty_name }}</td>
+            <td>{{ record.present_count }}</td><td>{{ record.absent_count }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6" class="empty-state">No attendance records yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="content-card">
+    <h2>Quick Actions</h2>
+    <div class="action-grid">
+      <a class="action-card" href="{{ url_for('add_faculty') }}">Add Faculty</a>
+      <a class="action-card" href="{{ url_for('add_student') }}">Add Student</a>
+      <a class="action-card" href="{{ url_for('create_timetable') }}">Create Timetable</a>
+    </div>
+  </section>
+{% endblock %}

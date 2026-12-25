@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% block title %}Create Timetable{% endblock %}
+{% block heading %}Create Timetable{% endblock %}
+{% block description %}Edit the weekly schedule{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <form method="post">
+      <div class="college-heading">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="College logo">
+        <label class="form-field" for="college_name">College Name *
+          <input id="college_name" name="college_name" required>
+        </label>
+      </div>
+      <h2>Weekly Timetable</h2>
+      <div class="form-grid">
+    <label class="form-field" for="division">Division *
+    
+    </label>
+    <label class="form-field" for="class_name">Class *
+      <input id="class_name" name="class_name" type="text" required >
+    </label>
+    <label class="form-field" for="room_number">Room No. *
+      <input id="room_number" name="room_number" type="text" required >
+    </label>
+      </div>
+      <div class="timetable-scroll">
+        <table class="timetable-table">
+          <thead><tr><th>Time</th>
+            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}<th>{{ day }}</th>{% endfor %}
+          </tr></thead>
+          <tbody>
+            {% for time, kind in [
+              ('09:00–09:50','lecture'),('09:50–10:40','lecture'),
+              ('10:40–10:55','Small Break'),('10:55–11:45','lecture'),
+              ('11:45–12:35','lecture'),('12:35–13:20','Lunch Break'),
+              ('13:20–14:10','lecture'),('14:10–15:00','lecture'),
+              ('15:00–15:15','Small Break'),('15:15–16:05','lecture')
+            ] %}
+            {% set slot = loop.index0 %}
+            <tr>
+              <th>{{ time }}</th>
+              {% if kind == 'lecture' %}
+                {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+                <td><input type="text" name="{{ day|lower }}_{{ slot }}" aria-label="{{ day }} {{ time }}"></td>
+                {% endfor %}
+              {% else %}
+                <td class="break-cell" colspan="6">{{ kind }}</td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="form-actions">
+        <button class="button button-secondary" type="button" onclick="window.print()">Print</button>
+        <button class="button button-primary" type="submit">Save Timetable</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

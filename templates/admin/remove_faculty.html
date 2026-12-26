@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}Remove Faculty{% endblock %}
+{% block heading %}Remove Faculty{% endblock %}
+{% block description %}Find a faculty by ID{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Find Faculty</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="faculty_id">Faculty ID *
+      <input id="faculty_id" name="faculty_id" type="text" required >
+    </label>
+      <div class="form-actions"><button class="button button-primary" name="action" value="find" type="submit">Find Faculty</button></div>
+    </form>
+  </section>
+  {% if faculty %}
+  <section class="content-card">
+    <h2>Confirm removal</h2>
+    <p>{{ faculty.faculty_id }} · {{ faculty.full_name }} · {{ faculty.email }}</p>
+    <form method="post">
+      <input type="hidden" name="faculty_id" value="{{ faculty.faculty_id }}">
+      <button class="button button-danger" name="action" value="remove" type="submit">Remove Faculty</button>
+    </form>
+  </section>
+  {% endif %}
+{% endblock %}

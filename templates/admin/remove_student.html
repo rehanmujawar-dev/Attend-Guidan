@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}Remove Student{% endblock %}
+{% block heading %}Remove Student{% endblock %}
+{% block description %}Find a student by ID{% endblock %}
+{% block content %}
+  <section class="content-card">
+    <h2>Find Student</h2>
+    <form class="form-grid" method="post">
+    <label class="form-field" for="student_id">Student ID *
+      <input id="student_id" name="student_id" type="text" required >
+    </label>
+      <div class="form-actions"><button class="button button-primary" name="action" value="find" type="submit">Find Student</button></div>
+    </form>
+  </section>
+  {% if student %}
+  <section class="content-card">
+    <h2>Confirm removal</h2>
+    <p>{{ student.student_id }} · {{ student.full_name }} · {{ student.email }}</p>
+    <form method="post">
+      <input type="hidden" name="student_id" value="{{ student.student_id }}">
+      <button class="button button-danger" name="action" value="remove" type="submit">Remove Student</button>
+    </form>
+  </section>
+  {% endif %}
+{% endblock %}

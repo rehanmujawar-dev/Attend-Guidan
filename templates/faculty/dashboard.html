@@ -1,0 +1,61 @@
+{% extends "faculty/base.html" %}
+{% block title %}Faculty Dashboard | Attend Guidan{% endblock %}
+{% block heading %}Faculty Dashboard{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+  <article class="stat-card">
+    <p>Total Classes</p>
+    <strong>{{ total_classes | default(0) }}</strong>
+  </article>
+  <article class="stat-card">
+    <p>Total Students</p>
+    <strong>{{ total_students | default(0) }}</strong>
+  </article>
+  <article class="stat-card">
+    <p>Attendance Today</p>
+    <strong>{{ attendance_today | default(0) }}</strong>
+  </article>
+</section>
+
+<section class="content-card">
+  <div class="section-heading">
+    <div>
+      <h2>My Classes</h2>
+      <p>Your assigned classes and subjects.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="faculty-table">
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Batch</th>
+          <th>Subject</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in classes | default([]) %}
+        <tr>
+          <td>{{ item.class_name }}</td>
+          <td>{{ item.batch_name | default('—', true) }}</td>
+          <td>{{ item.subject }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="empty-state">No classes assigned.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <a class="button button-primary" href="{{ url_for('mark_attendance') }}">
+      Mark Attendance
+    </a>
+    <a class="button button-secondary" href="{{ url_for('faculty_report') }}">
+      View Report
+    </a>
+  </div>
+</section>
+{% endblock %}
